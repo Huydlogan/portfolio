@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trần Quang Huy · Lập trình game web</title>
+<meta name="description" content="Trần Quang Huy – nhân viên IT, tốt nghiệp CNTT Đại học Hải Phòng, làm game chạy trên trình duyệt bằng HTML, CSS, JavaScript và Firebase.">
+<link rel="icon" href="https://github.com/Huydlogan.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1220;--panel:#171b2e;--line:#2a3050;--text:#e8ebf5;--muted:#a3abc6;--gold:#ffcc4d;--blue:#6fb3ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 'Be Vietnam Pro',system-ui,sans-serif}
+a{color:var(--blue)}a:hover{color:#a9d1ff}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:5;background:rgba(15,18,32,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;height:60px}
+.nav .brand{font-weight:800;color:var(--text);text-decoration:none;margin-right:auto;font-family:'JetBrains Mono',monospace}
+.nav .brand span{color:var(--gold)}
+.nav a.l{color:var(--muted);text-decoration:none;font-size:15px}.nav a.l:hover{color:var(--text)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);font:600 13px 'Be Vietnam Pro';padding:6px 10px;cursor:pointer;min-height:34px}
+.lang button.on{background:var(--gold);color:#1a1400}
+.hero{display:flex;gap:40px;align-items:center;padding:72px 0 56px;flex-wrap:wrap}
+.hero img{width:160px;height:160px;border-radius:50%;border:4px solid var(--gold);background:var(--panel)}
+.hero .txt{flex:1 1 420px;min-width:0}
+.kicker{font:500 14px 'JetBrains Mono',monospace;color:var(--gold);letter-spacing:.5px}
+h1{font-size:46px;line-height:1.1;margin:8px 0 14px;font-weight:800}
+.lead{font-size:18px;color:var(--muted);margin:0 0 22px;max-width:620px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:700;text-decoration:none;min-height:44px}
+.btn.p{background:var(--gold);color:#1a1400}.btn.p:hover{background:#ffd978;color:#1a1400}
+.btn.s{border:1px solid var(--line);color:var(--text)}.btn.s:hover{border-color:var(--muted);color:var(--text)}
+section{padding:48px 0;border-top:1px solid var(--line)}
+h2{font-size:28px;margin:0 0 22px}
+h2 small{display:block;font:500 13px 'JetBrains Mono',monospace;color:var(--gold);letter-spacing:.5px;margin-bottom:4px}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:15px}
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font:500 14px 'JetBrains Mono',monospace}
+.projects{display:grid;gap:24px}
+.proj{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.proj .shot{background:#05060f;display:flex;align-items:center;justify-content:center;min-height:260px}
+.proj .shot img{display:block;width:100%;height:100%;object-fit:contain;max-height:420px}
+.proj .body{padding:26px;display:flex;flex-direction:column;gap:12px}
+.proj h3{margin:0;font-size:22px}
+.proj p{margin:0;color:var(--muted)}
+.proj ul{margin:0;padding-left:20px;color:var(--muted);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font:500 12px 'JetBrains Mono',monospace;color:var(--gold);border:1px solid #5a4a1c;border-radius:6px;padding:2px 8px}
+.proj .btns{margin-top:auto}
+footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.contact{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+[data-en]{display:none}
+html[lang="en"] [data-vi]{display:none}html[lang="en"] [data-en]{display:revert}
+@media (max-width:760px){h1{font-size:34px}.hero{padding:44px 0 36px;gap:24px}.hero img{width:112px;height:112px}.proj{grid-template-columns:1fr}.proj .shot{min-height:0}.nav a.l{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">huy<span>tran</span></a>
+    <a class="l" href="#about"><span data-vi>Giới thiệu</span><span data-en>About</span></a>
+    <a class="l" href="#projects"><span data-vi>Dự án</span><span data-en>Projects</span></a>
+    <a class="l" href="#contact"><span data-vi>Liên hệ</span><span data-en>Contact</span></a>
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+      <button type="button" id="lvi" class="on" aria-pressed="true">VI</button>
+      <button type="button" id="len" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <div class="hero">
+    <img src="https://github.com/Huydlogan.png" alt="Ảnh đại diện của Trần Quang Huy">
+    <div class="txt">
+      <div class="kicker">&lt;game-dev /&gt; · IT</div>
+      <h1>Trần Quang Huy</h1>
+      <p class="lead">
+        <span data-vi>Nhân viên IT, tốt nghiệp ngành Công nghệ thông tin – Đại học Hải Phòng. Mình thích chơi game và tự làm game chạy trên trình duyệt bằng HTML, CSS, JavaScript và Firebase.</span>
+        <span data-en>IT staff with a Bachelor's degree in Information Technology from Hai Phong University. I love playing games and building browser games with HTML, CSS, JavaScript and Firebase.</span>
+      </p>
+      <div class="btns">
+        <a class="btn p" href="#projects"><span data-vi>Xem dự án</span><span data-en>See projects</span></a>
+        <a class="btn s" href="https://github.com/Huydlogan" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <h2><small>01</small><span data-vi>Giới thiệu</span><span data-en>About me</span></h2>
+    <div class="about">
+      <div class="card">
+        <h3><span data-vi>Công việc</span><span data-en>Work</span></h3>
+        <p><span data-vi>Nhân viên IT.</span><span data-en>IT staff member.</span></p>
+      </div>
+      <div class="card">
+        <h3><span data-vi>Học vấn</span><span data-en>Education</span></h3>
+        <p><span data-vi>Cử nhân Công nghệ thông tin, Đại học Hải Phòng.</span><span data-en>B.Sc. in Information Technology, Hai Phong University.</span></p>
+      </div>
+      <div class="card">
+        <h3><span data-vi>Sở thích</span><span data-en>Interests</span></h3>
+        <p><span data-vi>Chơi game và lập trình game.</span><span data-en>Playing games and game programming.</span></p>
+      </div>
+    </div>
+    <h2 style="margin-top:36px;font-size:20px"><span data-vi>Kỹ năng</span><span data-en>Skills</span></h2>
+    <div class="skills">
+      <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Firebase</span><span class="chip">Git</span>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2><small>02</small><span data-vi>Dự án</span><span data-en>Projects</span></h2>
+    <div class="projects">
+      <article class="proj">
+        <div class="shot"><img src="assets/hiep-si-phieu-luu.jpg" alt="Cảnh đánh trùm Hắc Long trong game Hiệp Sĩ Phiêu Lưu" loading="lazy"></div>
+        <div class="body">
+          <h3>Hiệp Sĩ Phiêu Lưu – The Adventuring Knight</h3>
+          <p>
+            <span data-vi>Game hành động đi cảnh pixel art chạy trên trình duyệt, có bản cho máy tính và điện thoại.</span>
+            <span data-en>A pixel-art action platformer that runs in the browser, with PC and mobile versions.</span>
+          </p>
+          <ul>
+            <li><span data-vi>2 chương, 9 vùng đất, 33 màn, 10 trùm</span><span data-en>2 chapters, 9 regions, 33 levels, 10 bosses</span></li>
+            <li><span data-vi>12 chiến binh, mỗi người một bộ kỹ năng riêng</span><span data-en>12 heroes, each with their own skill set</span></li>
+            <li><span data-vi>PvP xếp hạng, đấu trực tiếp, Vô Tận, leo tháp</span><span data-en>Ranked and live PvP, Endless mode, tower climbing</span></li>
+            <li><span data-vi>Tài khoản, lưu đám mây và bảng xếp hạng bằng Firebase</span><span data-en>Accounts, cloud saves and leaderboards with Firebase</span></li>
+            <li><span data-vi>5 ngôn ngữ: Việt, Anh, Hàn, Trung, Nhật</span><span data-en>5 languages: Vietnamese, English, Korean, Chinese, Japanese</span></li>
+          </ul>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Canvas 2D</span><span class="tag">Firebase</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
+          <div class="btns">
+            <a class="btn p" href="https://huydlogan.github.io/The-Adventuring-Knight/" target="_blank" rel="noopener"><span data-vi>Chơi ngay</span><span data-en>Play</span></a>
+            <a class="btn s" href="https://github.com/Huydlogan/The-Adventuring-Knight" target="_blank" rel="noopener"><span data-vi>Mã nguồn</span><span data-en>Source code</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="shot"><img src="assets/chicken-invaders.jpg" alt="Màn chơi Chicken Invaders: tàu bay bắn đàn gà" loading="lazy"></div>
+        <div class="body">
+          <h3>Chicken Invaders – Bắn Gà</h3>
+          <p>
+            <span data-vi>Game bắn máy bay kiểu arcade chạy trên trình duyệt, điều khiển được bằng chuột và cảm ứng.</span>
+            <span data-en>An arcade shoot-'em-up that runs in the browser, playable with mouse or touch.</span>
+          </p>
+          <ul>
+            <li><span data-vi>8 chiến hạm và hệ thống skin</span><span data-en>8 ships and a skin system</span></li>
+            <li><span data-vi>Trùm khổng lồ, vật phẩm hỗ trợ, nâng cấp vũ khí</span><span data-en>Giant bosses, power-ups and weapon upgrades</span></li>
+          </ul>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Canvas 2D</span><span class="tag">HTML</span></div>
+          <div class="btns">
+            <a class="btn p" href="https://huydlogan.github.io/chicken-invaders/" target="_blank" rel="noopener"><span data-vi>Chơi ngay</span><span data-en>Play</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2 style="color:var(--text)"><small>03</small><span data-vi>Liên hệ</span><span data-en>Contact</span></h2>
+    <div class="contact">
+      <a class="btn s" href="https://github.com/Huydlogan" target="_blank" rel="noopener">GitHub · Huydlogan</a>
+    </div>
+    <div>© 2026 Trần Quang Huy</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var vi=document.getElementById('lvi'),en=document.getElementById('len');
+  function set(l){
+    document.documentElement.lang=l;
+    vi.classList.toggle('on',l==='vi');en.classList.toggle('on',l==='en');
+    vi.setAttribute('aria-pressed',l==='vi');en.setAttribute('aria-pressed',l==='en');
+    try{localStorage.setItem('lang',l)}catch(e){}
+  }
+  var s=null;try{s=localStorage.getItem('lang')}catch(e){}
+  if(!s)s=(navigator.language||'').toLowerCase().indexOf('vi')===0?'vi':'en';
+  set(s);
+  vi.onclick=function(){set('vi')};en.onclick=function(){set('en')};
+})();
+</script>
+</body>
+</html>
